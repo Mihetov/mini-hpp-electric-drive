@@ -55,6 +55,31 @@ class ReferenceGuideVaneGeometryTests(unittest.TestCase):
         value = self.geometry.kinematic_coefficient(phi, delta, vane_count=12)
         self.assertGreater(value, 0.0)
 
+    def test_coefficient_scales_linearly_with_vane_count(self):
+        delta = 0.4
+        phi = self.geometry.ring_angle_from_lever(delta)
+        k12 = self.geometry.kinematic_coefficient(phi, delta, vane_count=12)
+        k6 = self.geometry.kinematic_coefficient(phi, delta, vane_count=6)
+        self.assertAlmostEqual(k12, 2.0 * k6, places=12)
+
+    def test_servo_stroke_derivative_matches_finite_difference(self):
+        phi = 0.20
+        phi_m = 0.60
+        h = 1e-6
+        numeric = (
+            self.geometry.servo_stroke(phi + h, phi_m)
+            - self.geometry.servo_stroke(phi - h, phi_m)
+        ) / (2.0 * h)
+        analytic = self.geometry.d_stroke_d_ring_angle(phi, phi_m)
+        self.assertAlmostEqual(analytic, numeric, places=8)
+
+    def test_stroke_between_lever_positions_is_nonnegative(self):
+        stroke = self.geometry.servo_stroke_between(
+            delta=0.4, delta_closed=0.2, phi_m=0.60
+        )
+        self.assertGreaterEqual(stroke, 0.0)
+        self.assertLess(stroke, self.geometry.D_servo * 0.5)
+
 
 class VaneLinkageTests(unittest.TestCase):
     def setUp(self):
