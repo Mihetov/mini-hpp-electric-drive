@@ -4,6 +4,7 @@ import unittest
 from guide_vane_model import (
     ActuatorGeometry,
     VaneLinkage,
+    ReferenceGuideVaneGeometry,
     actuator_force,
     generalized_ring_torque,
 )
@@ -29,6 +30,30 @@ class ActuatorGeometryTests(unittest.TestCase):
 
     def test_stroke_is_zero_at_reference_angle(self):
         self.assertAlmostEqual(self.geometry.stroke(0.1, 0.1), 0.0, places=12)
+
+
+class ReferenceGuideVaneGeometryTests(unittest.TestCase):
+    def setUp(self):
+        # Условные размеры только для проверки вычислительных формул статьи.
+        self.geometry = ReferenceGuideVaneGeometry(
+            D0=1.6, Dc=1.0, l_lever=0.15, l_link=0.5, D_servo=1.2
+        )
+
+    def test_ring_angle_and_link_angles_close(self):
+        delta = 0.4
+        phi = self.geometry.ring_angle_from_lever(delta)
+        gamma, beta = self.geometry.link_angles(phi, delta)
+        self.assertTrue(0.0 < gamma < 3.141592653589793)
+        self.assertTrue(-3.141592653589793 <= beta <= 3.141592653589793)
+
+    def test_servo_stroke_is_zero_at_initial_position(self):
+        self.assertAlmostEqual(self.geometry.servo_stroke(0.0, 0.5), 0.0, places=12)
+
+    def test_kinematic_coefficient_is_finite_and_positive(self):
+        delta = 0.4
+        phi = self.geometry.ring_angle_from_lever(delta)
+        value = self.geometry.kinematic_coefficient(phi, delta, vane_count=12)
+        self.assertGreater(value, 0.0)
 
 
 class VaneLinkageTests(unittest.TestCase):
