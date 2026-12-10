@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import cos, sin, hypot
+from math import acos, atan2, cos, sin, hypot
 from typing import Iterable, Sequence
 
 Point = tuple[float, float]
@@ -66,6 +66,94 @@ class ActuatorGeometry:
 
     def stroke(self, phi: float, phi_closed: float) -> float:
         return self.length(phi) - self.length(phi_closed)
+
+
+@dataclass(frozen=True)
+class ReferenceGuideVaneGeometry:
+    """Расчётная схема по Вениосову и соавторам (2021), рис. 3–4.
+
+    Эта модель относится к геометрии статьи и не является обязательным
+    конструктивным решением RU 2702312 C2. Использовать её численно можно
+    только после проверки соответствия принятой компоновки рисункам статьи.
+
+    D0 — диаметр направляющего аппарата, м;
+    Dc — диаметр расположения серёг на регулирующем кольце, м;
+    l_lever — длина накладки/рычага, м;
+    l_link — длина серьги, м;
+    D_servo — диаметр расположения точки крепления тяги сервомотора, м.
+    """
+
+    D0: float
+    Dc: float
+    l_lever: float
+    l_link: float
+    D_servo: float
+
+    def point_a(self, delta: float) -> Point:
+        return (
+            self.l_lever * sin(delta),
+            self.l_lever * cos(delta),
+        )
+
+    def point_b(self, phi: float) -> Point:
+        return (
+            self.D0 / 2.0 - self.Dc / 2.0 * cos(phi),
+            self.Dc / 2.0 * sin(phi),
+        )
+
+    def ring_angle_from_lever(self, delta: float) -> float:
+        """Угол кольца φ = ε − ω по геометрической схеме статьи."""
+        x_a, y_a = self.point_a(delta)
+        dx = self.D0 / 2.0 - x_a
+        radius = hypot(y_a, dx)
+        if radius <= 1e-12 or self.Dc <= 0.0:
+            raise ValueError("Недопустимая геометрия направляющего аппарата.")
+        cos_omega = (
+            radius**2 + (self.Dc / 2.0)**2 - self.l_link**2
+        ) / (radius * self.Dc)
+        if not -1.0 <= cos_omega <= 1.0:
+            raise ValueError(
+                "Геометрическая цепь не замыкается: проверьте D0, Dc, "
+                "длины накладки/серьги и угол delta."
+            )
+        epsilon = atan2(y_a, dx)
+        omega = acos(cos_omega)
+        return epsilon - omega
+
+    def link_angles(self, phi: float, delta: float) -> tuple[float, float]:
+        """Возвращает (gamma, beta) по определениям статьи."""
+        x_a, y_a = self.point_a(delta)
+        x_b, y_b = self.point_b(phi)
+        cos_gamma = (
+            self.l_lever**2 + self.l_link**2 - (x_b**2 + y_b**2)
+        ) / (2.0 * self.l_lever * self.l_link)
+        if not -1.0 <= cos_gamma <= 1.0:
+            raise ValueError(
+                "Геометрическая цепь не замыкается для заданных phi и delta."
+            )
+        gamma = acos(cos_gamma)
+        beta = phi - atan2(x_a - x_b, y_a - y_b)
+        return gamma, beta
+
+    def servo_stroke(self, phi: float, phi_m: float) -> float:
+        """Ход штока S по проекции дуги на хорду согласно рис. 4 статьи.
+
+        Применять только для кинематической схемы, соответствующей рис. 4.
+        Для другого крепления исполнительной тяги использовать ActuatorGeometry.
+        """
+        return self.D_servo * sin(phi / 2.0) * cos(phi_m / 2.0 - phi / 2.0)
+
+    def kinematic_coefficient(
+        self, phi: float, delta: float, vane_count: int
+    ) -> float:
+        """Коэффициент k по формуле статьи для заданного положения."""
+        if vane_count <= 0:
+            raise ValueError("Число направляющих лопаток должно быть положительным.")
+        gamma, beta = self.link_angles(phi, delta)
+        denominator = self.l_lever * self.D_servo * sin(gamma)
+        if abs(denominator) <= 1e-12:
+            raise ValueError("Кинематическая сингулярность: sin(gamma) близок к нулю.")
+        return vane_count * self.Dc * cos(beta) / denominator
 
 
 @dataclass(frozen=True)
