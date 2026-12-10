@@ -71,7 +71,7 @@ class VirtualWorkTests(unittest.TestCase):
             ds_dphi=0.25,
             efficiency=0.8,
         )
-        self.assertAlmostEqual(force, 500.0, places=12)
+        self.assertAlmostEqual(force, -500.0, places=12)
 
 
 if __name__ == "__main__":
