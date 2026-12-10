@@ -281,7 +281,7 @@ M_{ring,load}=
 \sum_i M_i\frac{d\psi_i}{d\varphi}
 +M_{fr,ring}
 +J_{eq}(\varphi)\ddot{\varphi}
-+\frac{1}{2}\frac{dJ_{eq}}{d\varphi}\dot{\varphi}^{,2},
++\frac{1}{2}\frac{dJ_{eq}}{d\varphi}\dot{\varphi}^{2},
 \]
 где \(J_{eq}\) — приведённый к углу кольца момент инерции подвижных звеньев. В статическом расчёте инерционная составляющая исключается явно.
 
