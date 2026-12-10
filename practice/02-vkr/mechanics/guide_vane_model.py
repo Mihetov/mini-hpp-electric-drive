@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from math import acos, atan2, cos, sin, hypot
 from typing import Iterable, Sequence
 
@@ -329,7 +330,8 @@ class GuideVaneArticleModel:
     l_h — длина накладки (рычага), м;
     l_c — длина серьги, м;
     d_us — диаметр расположения шарниров тяги сервопривода, м;
-    phi_m — центральный угол полного хода тяги сервопривода, рад.
+    phi_m — центральный угол полного хода тяги сервопривода, рад;
+    z0 — число направляющих лопаток.
 
     Это не размеры, взятые из патента RU 2702312 C2. Геометрия статьи
     является отдельной расчётной методикой и должна быть адаптирована
@@ -342,12 +344,15 @@ class GuideVaneArticleModel:
     l_c: float
     d_us: float
     phi_m: float
+    z0: int
 
     def __post_init__(self) -> None:
         for name in ("d0", "dc", "l_h", "l_c", "d_us", "phi_m"):
             value = getattr(self, name)
             if value <= 0.0:
                 raise ValueError(f"{name} должен быть положительным.")
+        if not isinstance(self.z0, int) or isinstance(self.z0, bool) or self.z0 <= 0:
+            raise ValueError("z0 должно быть положительным целым числом.")
         if self.phi_m >= 2.0 * 3.141592653589793:
             raise ValueError("phi_m должен быть меньше полного оборота.")
 
@@ -402,8 +407,7 @@ class GuideVaneArticleModel:
             raise ValueError("Сингулярное положение: sin(gamma) близок к нулю.")
 
         kinematic_coefficient = (
-            self.d0 * 0.0  # явное отсутствие D0 в коэффициенте k
-            + self.dc * math.cos(beta)
+            self.z0 * self.dc * math.cos(beta)
             / (self.l_h * self.d_us * math.sin(gamma))
         )
         return GuideVaneKinematicState(
