@@ -67,7 +67,7 @@ class VirtualWorkTests(unittest.TestCase):
 
     def test_actuator_force(self):
         force = actuator_force(
-            ring_torque=100.0,
+            ring_load_torque=100.0,
             ds_dphi=0.25,
             efficiency=0.8,
         )
