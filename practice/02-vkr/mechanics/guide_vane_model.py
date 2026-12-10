@@ -183,12 +183,15 @@ def actuator_force(
     ds_dphi: float,
     efficiency: float,
 ) -> float:
-    """Подписанная осевая сила привода из баланса M = η·F·ds/dφ."""
+    """Подписанная сила привода, компенсирующая внешний момент нагрузки кольца.
+
+    Равновесие обобщённых сил: M_load + η·F_act·ds/dφ = 0.
+    """
     if not 0.0 < efficiency <= 1.0:
         raise ValueError("КПД должен находиться в интервале (0; 1].")
     if abs(ds_dphi) <= 1e-12:
         raise ValueError("Мёртвая точка привода: ds/dφ близко к нулю.")
-    return ring_torque / (efficiency * ds_dphi)
+    return -ring_torque / (efficiency * ds_dphi)
 
 
 def actuator_sweep(
