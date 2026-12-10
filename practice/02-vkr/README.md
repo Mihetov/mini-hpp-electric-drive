@@ -33,6 +33,7 @@
 ## Исходные данные и расчётный сценарий
 
 - [DRIVE_INPUT_SPECIFICATION.md](DRIVE_INPUT_SPECIFICATION.md) — основной документ условного ТЗ, расчётной базы и нормативных требований к электроприводу;
+- [COMPONENT_SELECTION_REGISTER.md](COMPONENT_SELECTION_REGISTER.md) — реестр подтверждённых и неподтверждённых характеристик PMSM, редуктора и тормоза;
 - [PRELIMINARY_DESIGN_CASE_V0_1.md](PRELIMINARY_DESIGN_CASE_V0_1.md) — сокращённая расчётная база с одной условной энергетической точкой и исходными параметрами сервопривода;
 - [INPUT_DATA_AND_METHOD.md](INPUT_DATA_AND_METHOD.md) и `SVIYAGA_REFERENCE_REACH.md` — вспомогательные архивные материалы предыдущего гидрологического этапа; не использовать для расширения объёма расчётов в основной ВКР.
 
