@@ -303,6 +303,164 @@ def actuator_sweep(
     return rows
 
 
+@dataclass(frozen=True)
+class GuideVaneKinematicState:
+    """Состояние по аналитической методике Вениосова и соавторов."""
+
+    lever_angle_rad: float
+    ring_angle_rad: float
+    gamma_rad: float
+    beta_rad: float
+    x_a_m: float
+    y_a_m: float
+    x_b_m: float
+    y_b_m: float
+    epsilon_rad: float
+    omega_rad: float
+    kinematic_coefficient: float
+
+
+@dataclass(frozen=True)
+class GuideVaneArticleModel:
+    """Кинематика направляющего аппарата по формулам статьи 2021 года.
+
+    D0 — диаметр направляющего аппарата, м;
+    Dc — диаметр расположения серёг на регулирующем кольце, м;
+    l_h — длина накладки (рычага), м;
+    l_c — длина серьги, м;
+    d_us — диаметр расположения шарниров тяги сервопривода, м;
+    phi_m — центральный угол полного хода тяги сервопривода, рад.
+
+    Это не размеры, взятые из патента RU 2702312 C2. Геометрия статьи
+    является отдельной расчётной методикой и должна быть адаптирована
+    под собственную компоновку ВКР.
+    """
+
+    d0: float
+    dc: float
+    l_h: float
+    l_c: float
+    d_us: float
+    phi_m: float
+
+    def __post_init__(self) -> None:
+        for name in ("d0", "dc", "l_h", "l_c", "d_us", "phi_m"):
+            value = getattr(self, name)
+            if value <= 0.0:
+                raise ValueError(f"{name} должен быть положительным.")
+        if self.phi_m >= 2.0 * 3.141592653589793:
+            raise ValueError("phi_m должен быть меньше полного оборота.")
+
+    @staticmethod
+    def _checked_acos(value: float, name: str) -> float:
+        # Допуск предназначен только для округления на границе [-1; 1].
+        if value < -1.0 - 1e-10 or value > 1.0 + 1e-10:
+            raise ValueError(
+                f"Геометрия не замыкается: аргумент arccos для {name} "
+                f"вне диапазона [-1; 1] ({value:.9g})."
+            )
+        value = max(-1.0, min(1.0, value))
+        return math.acos(value)
+
+    def state(self, delta: float) -> GuideVaneKinematicState:
+        """Рассчитать phi, gamma, beta и кинематический коэффициент для delta.
+
+        delta — угол положения накладки, рад. Положительное направление
+        кольца должно быть согласовано с принятой в расчёте ориентацией.
+        """
+        x_a = self.l_h * math.sin(delta)
+        y_a = self.l_h * math.cos(delta)
+        x_axis = self.d0 / 2.0 - x_a
+        radial = math.hypot(y_a, x_axis)
+        if radial <= 1e-12:
+            raise ValueError("Вырожденная геометрия точки A.")
+
+        # Статья: epsilon = atan(y_A / (D0/2 - x_A)).
+        # atan2 сохраняет корректный квадрант.
+        epsilon = math.atan2(y_a, x_axis)
+
+        # Статья: omega = acos((rho^2 + (Dc/2)^2 - lc^2) / (rho*Dc)).
+        omega_argument = (
+            radial * radial + (self.dc / 2.0) ** 2 - self.l_c**2
+        ) / (radial * self.dc)
+        omega = self._checked_acos(omega_argument, "omega")
+        phi = epsilon - omega
+
+        x_b = self.d0 / 2.0 - self.dc / 2.0 * math.cos(phi)
+        y_b = self.dc / 2.0 * math.sin(phi)
+
+        gamma_argument = (
+            self.l_h**2 + self.l_c**2 - (x_b * x_b + y_b * y_b)
+        ) / (2.0 * self.l_h * self.l_c)
+        gamma = self._checked_acos(gamma_argument, "gamma")
+
+        # Статья использует arctan((x_A-x_B)/(y_A-y_B)).
+        # atan2 обеспечивает определённую ветвь при смене знака знаменателя.
+        beta = phi - math.atan2(x_a - x_b, y_a - y_b)
+
+        if abs(math.sin(gamma)) <= 1e-12:
+            raise ValueError("Сингулярное положение: sin(gamma) близок к нулю.")
+
+        kinematic_coefficient = (
+            self.d0 * 0.0  # явное отсутствие D0 в коэффициенте k
+            + self.dc * math.cos(beta)
+            / (self.l_h * self.d_us * math.sin(gamma))
+        )
+        return GuideVaneKinematicState(
+            lever_angle_rad=delta,
+            ring_angle_rad=phi,
+            gamma_rad=gamma,
+            beta_rad=beta,
+            x_a_m=x_a,
+            y_a_m=y_a,
+            x_b_m=x_b,
+            y_b_m=y_b,
+            epsilon_rad=epsilon,
+            omega_rad=omega,
+            kinematic_coefficient=kinematic_coefficient,
+        )
+
+    def servo_stroke(self, ring_travel_angle: float) -> float:
+        """Ход штока по формуле статьи, м.
+
+        ring_travel_angle — модуль углового хода кольца от закрытого положения.
+        Полный диапазон ограничен phi_m — центральным углом между крайними
+        положениями сервомоторной тяги.
+        """
+        if ring_travel_angle < -1e-12:
+            raise ValueError("Угол хода должен быть неотрицательным.")
+        if ring_travel_angle > self.phi_m + 1e-10:
+            raise ValueError("Угол хода превышает заданный полный угол phi_m.")
+        phi_bar = max(0.0, min(self.phi_m, ring_travel_angle))
+        return (
+            self.d_us
+            * math.sin(phi_bar / 2.0)
+            * math.cos(self.phi_m / 2.0 - phi_bar / 2.0)
+        )
+
+    def d_stroke_d_ring_angle(self, ring_travel_angle: float) -> float:
+        """Аналитическая производная хода штока по углу кольца, м/рад."""
+        if not 0.0 <= ring_travel_angle <= self.phi_m:
+            raise ValueError("Угол находится вне диапазона [0; phi_m].")
+        return 0.5 * self.d_us * math.cos(
+            ring_travel_angle - self.phi_m / 2.0
+        )
+
+    def state_sweep(
+        self, lever_angles: Iterable[float]
+    ) -> list[GuideVaneKinematicState]:
+        """Рассчитать таблицу угловых состояний накладки и кольца."""
+        return [self.state(delta) for delta in lever_angles]
+
+    def actuator_stroke_from_lever(
+        self, delta: float, delta_closed: float
+    ) -> float:
+        """Ход исполнительной тяги от состояния закрытия до delta."""
+        phi = self.state(delta).ring_angle_rad
+        phi_closed = self.state(delta_closed).ring_angle_rad
+        return self.servo_stroke(abs(phi - phi_closed))
+
+
 if __name__ == "__main__":
     # Условная геометрия только для проверки вычислительного ядра.
     # Эти размеры НЕ являются параметрами ВКР.
