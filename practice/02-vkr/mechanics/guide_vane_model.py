@@ -163,11 +163,11 @@ def generalized_ring_torque(
     ring_friction_torque: float = 0.0,
     inertia_torque: float = 0.0,
 ) -> float:
-    """Обобщённый момент на кольце по принципу виртуальных работ.
+    """Внешний обобщённый момент нагрузки кольца по принципу виртуальных работ.
 
     vane_moments[i] — момент гидравлической нагрузки и трения на i-й лопатке,
     Н·м; dpsi_dphi[i] = dψ_i/dφ. Знаки должны соответствовать одной системе
-    положительных направлений.
+    положительных направлений. Момент привода должен компенсировать этот момент.
     """
     if len(vane_moments) != len(dpsi_dphi):
         raise ValueError("Число моментов и кинематических отношений не совпадает.")
@@ -179,7 +179,7 @@ def generalized_ring_torque(
 
 
 def actuator_force(
-    ring_torque: float,
+    ring_load_torque: float,
     ds_dphi: float,
     efficiency: float,
 ) -> float:
@@ -191,7 +191,7 @@ def actuator_force(
         raise ValueError("КПД должен находиться в интервале (0; 1].")
     if abs(ds_dphi) <= 1e-12:
         raise ValueError("Мёртвая точка привода: ds/dφ близко к нулю.")
-    return -ring_torque / (efficiency * ds_dphi)
+    return -ring_load_torque / (efficiency * ds_dphi)
 
 
 def actuator_sweep(
