@@ -41,17 +41,17 @@
 
 ## 4. Канонические документы
 
-1. docs/PROJECT_STATUS.md — актуальная точка состояния и оставшиеся блокирующие вопросы.
-2. docs/PROJECT_DECISIONS.md — единая фиксация обязательных и отменённых решений.
-3. docs/VKR_MASTER_PLAN.md — содержание пяти глав и графической части.
-4. docs/ARCHITECTURE_BASELINE.md — механическая и электронная архитектура.
-5. docs/PATENT_RESEARCH.md и practice/02-vkr/PATENT_IMPLEMENTATION_MATRIX.md — патентная база и её реализация.
-6. docs/FORMATTING_RULES.md — оформление и требования к источникам.
-7. docs/WORK_PLAN.md — следующие инженерные задачи.
-8. practice/02-vkr/CHAPTER_01_PATENT_SEARCH_DRAFT.md и practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md — главы 1 и 2.
-9. practice/02-vkr/MECHANICAL_DRAWING_PACKAGE.md — последовательность узлов, источники размеров и размерная ведомость.
-10. practice/02-vkr/COMPONENT_SELECTION_REGISTER.md — текущий статус покупных и заказных узлов.
-11. docs/administrative/PROJECT_INPUTS_AMENDMENT.md — проект корректировки задания, требующий согласования.
+1. [Текущий статус проекта](docs/PROJECT_STATUS.md) — актуальная точка состояния и блокирующие вопросы.
+2. [Реестр проектных решений](docs/PROJECT_DECISIONS.md) — единая фиксация обязательных и отменённых решений.
+3. [Мастер-план ВКР](docs/VKR_MASTER_PLAN.md) — содержание пяти глав и графической части.
+4. [Базовая архитектура](docs/ARCHITECTURE_BASELINE.md) — механическая и электронная архитектура.
+5. [Патентная база](docs/PATENT_RESEARCH.md) и [матрица реализации патентов](practice/02-vkr/PATENT_IMPLEMENTATION_MATRIX.md).
+6. [Правила оформления](docs/FORMATTING_RULES.md) — оформление и требования к источникам.
+7. [Порядок выполнения](docs/WORK_PLAN.md) — следующие инженерные задачи.
+8. [Глава 1](practice/02-vkr/CHAPTER_01_PATENT_SEARCH_DRAFT.md) и [глава 2](practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md).
+9. [Комплект для черчения](practice/02-vkr/MECHANICAL_DRAWING_PACKAGE.md) — последовательность узлов, источники размеров и размерная ведомость.
+10. [Реестр компонентов](practice/02-vkr/COMPONENT_SELECTION_REGISTER.md) — текущий статус покупных и заказных узлов.
+11. [Проект корректировки задания](docs/administrative/PROJECT_INPUTS_AMENDMENT.md) — требует согласования с руководителем.
 
 ## 5. Структура репозитория
 

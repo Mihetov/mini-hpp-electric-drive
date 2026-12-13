@@ -5,7 +5,7 @@
 
 ## Главный план
 
-ВКР включает пять глав по указанию руководителя: 1) патентно-информационный поиск; 2) электропривод мини-ГЭС; 3) синтез системы управления на базе микропроцессора STM; 4) экологическая часть; 5) экономическое обоснование. Далее — заключение, список литературы и приложения. Подробный план — docs/VKR_MASTER_PLAN.md.
+ВКР включает пять глав по указанию руководителя: 1) патентно-информационный поиск; 2) электропривод мини-ГЭС; 3) синтез системы управления на базе микропроцессора STM; 4) экологическая часть; 5) экономическое обоснование. Далее — заключение, список литературы и приложения. Подробный план — [мастер-план ВКР](../../docs/VKR_MASTER_PLAN.md).
 
 ## Текущая архитектура
 
@@ -20,18 +20,18 @@
 
 ## Исходные данные и расчётные файлы
 
-- DRIVE_INPUT_SPECIFICATION.md — условное ТЗ, расчётная база и нормативные требования.
-- PRELIMINARY_DESIGN_CASE_V0_1.md — сводный расчётный сценарий.
-- INPUT_DATA_AND_METHOD.md и SVIYAGA_REFERENCE_REACH.md — только внутренние гидрологические материалы; не переносить их географические идентификаторы в текст ВКР.
-- COMPONENT_SELECTION_REGISTER.md — единый актуальный статус покупных/заказных механических компонентов.
-- MECHANICAL_DRAWING_PACKAGE.md — последовательность узлов, позиционный состав, источники размеров и размерная ведомость.
-- PATENT_IMPLEMENTATION_MATRIX.md — разграничение патентных признаков и проектных решений.
+- [DRIVE_INPUT_SPECIFICATION.md](DRIVE_INPUT_SPECIFICATION.md) — условное ТЗ, расчётная база и нормативные требования.
+- [PRELIMINARY_DESIGN_CASE_V0_1.md](PRELIMINARY_DESIGN_CASE_V0_1.md) — сводный расчётный сценарий.
+- [INPUT_DATA_AND_METHOD.md](INPUT_DATA_AND_METHOD.md) и [SVIYAGA_REFERENCE_REACH.md](SVIYAGA_REFERENCE_REACH.md) — только внутренние гидрологические материалы; не переносить их географические идентификаторы в текст ВКР.
+- [COMPONENT_SELECTION_REGISTER.md](COMPONENT_SELECTION_REGISTER.md) — единый актуальный статус покупных/заказных механических компонентов.
+- [MECHANICAL_DRAWING_PACKAGE.md](MECHANICAL_DRAWING_PACKAGE.md) — последовательность узлов, позиционный состав, источники размеров и размерная ведомость.
+- [PATENT_IMPLEMENTATION_MATRIX.md](PATENT_IMPLEMENTATION_MATRIX.md) — разграничение патентных признаков и проектных решений.
 
 ## Главные черновики
 
-- CHAPTER_01_PATENT_SEARCH_DRAFT.md — глава 1.
-- CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md — глава 2.
-- INTRODUCTION_DRAFT.md — введение.
+- [CHAPTER_01_PATENT_SEARCH_DRAFT.md](CHAPTER_01_PATENT_SEARCH_DRAFT.md) — глава 1.
+- [CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md](CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md) — глава 2.
+- [INTRODUCTION_DRAFT.md](INTRODUCTION_DRAFT.md) — введение.
 
 Главы 1 и 2 остаются черновиками и требуют финальной библиографической и методической проверки перед включением в пояснительную записку.
 
