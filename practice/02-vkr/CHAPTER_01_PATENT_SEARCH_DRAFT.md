@@ -297,6 +297,7 @@ RU 2702312 C2 принимается основным конструктивны
 9. Роспатент. Где найти информацию о правовом статусе охранных документов? URL: https://rospatent.gov.ru/ru/faq/gde-nayti-informaciyu-o-pravovom-statuse-ohrannyh-dokumentov (дата обращения: 10.12.2026).
 10. ФИПС. Руководство пользователя информационно-поисковой системы: поиск по МПК и ключевым словам. URL: https://new.fips.ru/upload/medialibrary/Doc_Content/guide-ips.pdf (дата обращения: 10.12.2026).
 11. Роспатент. Международная патентная классификация и её применение при патентном поиске. URL: https://rospatent.gov.ru/ru/faq/ispolzuyutsya-li-v-nastoyashchee-vremya-nacionalnye-patentnye-klassifikacii (дата обращения: 10.12.2026).
+12. ПИК. Каталог планетарных роликовинтовых механизмов ПРГ/SR, ПРГК/Spiracon, ПРВ/ISR и ПРГР/SV. Официальный сайт изготовителя: https://rsmech.ru/catalog (дата обращения: 14.12.2026).
 
 ---
 
