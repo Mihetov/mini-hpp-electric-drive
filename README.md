@@ -48,11 +48,11 @@
 5. [Патентная база](docs/PATENT_RESEARCH.md) и [матрица реализации патентов](practice/02-vkr/PATENT_IMPLEMENTATION_MATRIX.md). Подробный анализ главы 1 ограничен RU 2702312 C2 и RU 237278 U1.
 6. [Правила оформления](docs/FORMATTING_RULES.md) — оформление и требования к источникам.
 7. [Порядок выполнения](docs/WORK_PLAN.md) — следующие инженерные задачи.
-5. [Структура финальной выдачи](docs/FINAL_DELIVERY_STRUCTURE.md) — четыре папки на USB, PDF и редактируемые исходники.
-8. [Глава 1](practice/02-vkr/CHAPTER_01_PATENT_SEARCH_DRAFT.md) и [глава 2](practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md).
-9. [Комплект для черчения](practice/02-vkr/MECHANICAL_DRAWING_PACKAGE.md) — последовательность узлов, источники размеров и размерная ведомость.
-10. [Реестр компонентов](practice/02-vkr/COMPONENT_SELECTION_REGISTER.md) — текущий статус покупных и заказных узлов.
-11. [Проект корректировки задания](docs/administrative/PROJECT_INPUTS_AMENDMENT.md) — требует согласования с руководителем.
+8. [Структура финальной выдачи](docs/FINAL_DELIVERY_STRUCTURE.md) — четыре папки на USB, PDF и редактируемые исходники.
+9. [Глава 1](practice/02-vkr/CHAPTER_01_PATENT_SEARCH_DRAFT.md) и [глава 2](practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md).
+10. [Комплект для черчения](practice/02-vkr/MECHANICAL_DRAWING_PACKAGE.md) — последовательность узлов, источники размеров и размерная ведомость.
+11. [Реестр компонентов](practice/02-vkr/COMPONENT_SELECTION_REGISTER.md) — текущий статус покупных и заказных узлов.
+12. [Проект корректировки задания](docs/administrative/PROJECT_INPUTS_AMENDMENT.md) — требует согласования с руководителем.
 
 
 ## 4.1 Единый источник информации проекта
