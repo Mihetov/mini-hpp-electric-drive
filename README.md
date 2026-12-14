@@ -45,7 +45,7 @@
 2. [Реестр проектных решений](docs/PROJECT_DECISIONS.md) — единая фиксация обязательных и отменённых решений.
 3. [Мастер-план ВКР](docs/VKR_MASTER_PLAN.md) — содержание пяти глав и графической части.
 4. [Базовая архитектура](docs/ARCHITECTURE_BASELINE.md) — механическая и электронная архитектура.
-5. [Патентная база](docs/PATENT_RESEARCH.md) и [матрица реализации патентов](practice/02-vkr/PATENT_IMPLEMENTATION_MATRIX.md).
+5. [Патентная база](docs/PATENT_RESEARCH.md) и [матрица реализации патентов](practice/02-vkr/PATENT_IMPLEMENTATION_MATRIX.md). Подробный анализ главы 1 ограничен RU 2702312 C2 и RU 237278 U1.
 6. [Правила оформления](docs/FORMATTING_RULES.md) — оформление и требования к источникам.
 7. [Порядок выполнения](docs/WORK_PLAN.md) — следующие инженерные задачи.
 8. [Глава 1](practice/02-vkr/CHAPTER_01_PATENT_SEARCH_DRAFT.md) и [глава 2](practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md).
