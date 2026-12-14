@@ -156,7 +156,7 @@
 
 ### Этап H. Подготовка итогового комплекта на USB-накопитель
 
-**Каноническая структура:** [docs/FINAL_DELIVERY_STRUCTURE.md](FINAL_DELIVERY_STRUCTURE.md). В корне носителя — четыре папки: `01_poyasnitelnaya_zapiska`, `02_graficheskaya_chast`, `03_imitacionnaya_model`, `04_prezentaciya`.
+**Каноническая структура:** [docs/FINAL_DELIVERY_STRUCTURE.md](FINAL_DELIVERY_STRUCTURE.md). В корне носителя — четыре папки: `01_poyasnitelnaya_zapiska`, `02_graficheskaya_chast`, `03_imitatsionnaya_model`, `04_prezentatsiya`.
 
 - [ ] Собрать единый DOCX пояснительной записки в порядке: титульный лист, задание, реферат, содержание, введение, главы 1–5, заключение, общий список источников, приложения.
 - [ ] Проверить сквозную пагинацию, содержание, внутритекстовые ссылки, ссылки на единые приложения и отсутствие локальных библиографий.
