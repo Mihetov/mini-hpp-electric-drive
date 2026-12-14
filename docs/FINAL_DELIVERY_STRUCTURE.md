@@ -78,11 +78,11 @@
 ├── list1_mehanicheskiy_ispolnitelnyy_mehanizm/
 │   ├── list1_mehanicheskiy_ispolnitelnyy_mehanizm.pdf
 │   └── source/
-├── list2_funkcionalnaya_i_strukturnaya_shemy/
-│   ├── list2_funkcionalnaya_i_strukturnaya_shemy.pdf
+├── list2_funktsionalnaya_i_strukturnaya_skhemy/
+│   ├── list2_funktsionalnaya_i_strukturnaya_skhemy.pdf
 │   └── source/
-├── list3_principialnaya_electricheskaya_shema/
-│   ├── list3_principialnaya_electricheskaya_shema.pdf
+├── list3_printsipialnaya_elektricheskaya_skhema/
+│   ├── list3_printsipialnaya_elektricheskaya_skhema.pdf
 │   └── source/
 └── list4_plata_upravleniya/
     ├── list4_plata_upravleniya.pdf
