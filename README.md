@@ -84,3 +84,9 @@
 
 Репозиторий: https://github.com/Mihetov/mini-hpp-electric-drive  
 Основная ветка: main. Все commit-сообщения — на русском языке. Историю Git не переписывать.
+
+## Единые мастер-файлы ВКР
+
+- [SOURCES_MASTER.md](practice/02-vkr/SOURCES_MASTER.md) — единственный нумерованный список источников всей ВКР.
+- [APPENDICES_MASTER.md](practice/02-vkr/APPENDICES_MASTER.md) — реестр структуры и нумерации приложений; полный комплект содержится только в [Приложения.docx](practice/02-vkr/Приложения.docx).
+- [PROJECT_SOURCE_OF_TRUTH.md](docs/PROJECT_SOURCE_OF_TRUTH.md) — обязательные правила «один проект — один источник информации и один файл приложений».
