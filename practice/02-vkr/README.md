@@ -37,9 +37,9 @@
 
 ## Главные черновики
 
-- [CHAPTER_01_PATENT_SEARCH_DRAFT.md](CHAPTER_01_PATENT_SEARCH_DRAFT.md) — глава 1.
+- [CHAPTER_01_PATENT_SEARCH_DRAFT.md](CHAPTER_01_PATENT_SEARCH_DRAFT.md) — архивный снимок предыдущей редакции; текущий выпуск главы 1 подготовлен в DOCX.
 - [CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md](CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md) — глава 2.
-- [INTRODUCTION_DRAFT.md](INTRODUCTION_DRAFT.md) — введение.
+- [INTRODUCTION_DRAFT.md](INTRODUCTION_DRAFT.md) — архивный снимок предыдущей редакции; текущий выпуск введения подготовлен в DOCX.
 
 Главы 1 и 2 остаются рабочими текстами и требуют финальной редакторской проверки. Библиографические ссылки должны вести только в SOURCES_MASTER.md; локальные списки источников не создаются.
 
