@@ -1,0 +1,74 @@
+name: Build VKR DOCX exports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md"
+      - "scripts/build_vkr_docx.py"
+      - ".github/workflows/build-vkr-docx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc libreoffice-writer poppler-utils
+          python -m pip install --upgrade pip
+          python -m pip install python-docx
+
+      - name: Generate Chapter 2 DOCX
+        run: |
+          python scripts/build_vkr_docx.py \
+            --source practice/02-vkr/CHAPTER_02_ELECTRIC_DRIVE_DRAFT.md \
+            --output practice/02-vkr/docx/glava_02_elektroprivod_mini_ges.docx
+
+      - name: Render DOCX for layout QA
+        run: |
+          mkdir -p /tmp/vkr-docx-qa
+          libreoffice --headless --convert-to pdf \
+            --outdir /tmp/vkr-docx-qa \
+            practice/02-vkr/docx/glava_02_elektroprivod_mini_ges.docx
+          pdfinfo /tmp/vkr-docx-qa/glava_02_elektroprivod_mini_ges.pdf
+          pdftoppm -png -r 120 \
+            /tmp/vkr-docx-qa/glava_02_elektroprivod_mini_ges.pdf \
+            /tmp/vkr-docx-qa/page
+          test -n "$(find /tmp/vkr-docx-qa -maxdepth 1 -name 'page-*.png' -print -quit)"
+          python - <<'PY'
+          from pathlib import Path
+          pages = sorted(Path("/tmp/vkr-docx-qa").glob("page-*.png"))
+          print(f"Rendered {len(pages)} pages for visual QA")
+          if not pages:
+              raise SystemExit("No PNG pages were rendered")
+          PY
+
+      - name: Upload rendered QA pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: vkr-docx-chapter-02-qa
+          path: /tmp/vkr-docx-qa/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Commit generated DOCX
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add practice/02-vkr/docx/glava_02_elektroprivod_mini_ges.docx
+          if git diff --cached --quiet; then
+            echo "DOCX is already up to date"
+          else
+            git commit -m "Добавлена Word-версия главы 2"
+            git push origin HEAD:main
+          fi
