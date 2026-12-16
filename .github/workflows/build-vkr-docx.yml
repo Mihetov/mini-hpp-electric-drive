@@ -44,6 +44,7 @@ jobs:
           pdftoppm -png -r 120 \
             /tmp/vkr-docx-qa/glava_02_elektroprivod_mini_ges.pdf \
             /tmp/vkr-docx-qa/page
+          cp practice/02-vkr/docx/glava_02_elektroprivod_mini_ges.docx /tmp/vkr-docx-qa/
           test -n "$(find /tmp/vkr-docx-qa -maxdepth 1 -name 'page-*.png' -print -quit)"
           python - <<'PY'
           from pathlib import Path
